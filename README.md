@@ -2,7 +2,7 @@
 
 ## Papel
 
-Repositório `processo`: os modelos em branco dos seis documentos de todo projeto da March e o
+Repositório `processo`: os modelos em branco dos sete documentos de todo projeto da March e o
 `CLAUDE.md` que vai na raiz de cada repositório.
 
 ## Objetivo
@@ -29,7 +29,7 @@ ferramenta, `ferramentas/conferir.mjs`.
 
 | Arquivo | Uso |
 | --- | --- |
-| [`modelos/`](modelos/) | Copiar para `docs/` do projeto novo: PRD, TRD, Schema, App Flow, Brief de Design, Plano e o modelo de ADR |
+| [`modelos/`](modelos/) | Copiar para `docs/` do projeto novo: PRD, TRD, Schema, App Flow, Brief de Design, Segurança, Plano e o modelo de ADR |
 | [`CLAUDE.md`](CLAUDE.md) | Copiar para a raiz do projeto novo e preencher "Neste projeto" |
 | [`modelos/ci.yml`](modelos/ci.yml) | Copiar para `.github/workflows/ci.yml` do projeto e trocar cada `<...>`: o CI da regra 15 do processo (local primeiro, direto na `main`): o push na `main` testa a árvore nova uma vez, a imagem se constrói uma vez com cache no GHCR e o deploy sai em seguida; árvore já aprovada só ganha a tag |
 | [`modelos/pre-commit`](modelos/pre-commit) | Copiar para `.githooks/pre-commit` do projeto e ligar pelo `prepare` do `package.json`: o gancho de commit da regra 15 (gitleaks e o script `gancho`, com descritivos, lint e unidade, em menos de 30 segundos; nunca `--no-verify`) |

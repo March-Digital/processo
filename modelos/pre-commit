@@ -17,7 +17,10 @@ cd "$RAIZ"
 if command -v gitleaks >/dev/null 2>&1; then
   gitleaks git --staged --redact --no-banner "$RAIZ"
 elif command -v docker >/dev/null 2>&1; then
-  docker run --rm -v "$RAIZ:/repo" -w /repo "$IMAGEM" git --staged --redact --no-banner /repo
+  # Em worktree, o .git é um arquivo que aponta para o diretório comum do repositório: sem montar os dois no
+  # mesmo caminho, o gitleaks não acha o repositório, varre 0 commits e passa (achado da SG-04, 30/11/2026).
+  COMUM="$(cd "$(git rev-parse --git-common-dir)" && pwd)"
+  docker run --rm -v "$RAIZ:$RAIZ" -v "$COMUM:$COMUM" -w "$RAIZ" "$IMAGEM" git --staged --redact --no-banner "$RAIZ"
 else
   echo "Commit barrado: instale o gitleaks ou o Docker para a varredura de segredo." >&2
   exit 1
